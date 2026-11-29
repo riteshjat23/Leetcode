@@ -1,24 +1,20 @@
 class Solution {
 public:
     string defangIPaddr(string address)
-     {
-        int n=address.size();
-        string store="";
-        for(int i=0;i<n;i++)
+    {
+        for(int i=0;i<address.size();)
         {
             if(address[i]=='.')
             {
-                store.push_back('[');
-                store.push_back('.');
-                store.push_back(']');
-
+                address.replace(i,1,"[.]");
+                i=i+2;
             }
             else
             {
-                store.push_back(address[i]);
+                i++;
             }
         }
-        return store;
+        return address;
         
     }
 };
